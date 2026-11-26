@@ -1,51 +1,51 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>kalkylator</title>
-  <link rel="stylesheet" href="style.css">
+    <title>kalkylator</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 
-  <div class="kalkylator">
+    <div class="kalkylator">
 
     <input type="text" id="display" value="0">
 
     <table>
-      <tr>
+        <tr>
         <td><button onclick="rot()">√</button></td>
         <td><button onclick="operatorKnapp('^')">x^y</button></td>
         <td><button onclick="procent()">%</button></td>
         <td><button class="red" onclick="rensa()">C</button></td>
-      </tr>
-      <tr>
+        </tr>
+        <tr>
         <td><button onclick="siffra('7')">7</button></td>
         <td><button onclick="siffra('8')">8</button></td>
         <td><button onclick="siffra('9')">9</button></td>
         <td><button class="orange" onclick="operatorKnapp('/')">/</button></td>
-      </tr>
-      <tr>
+        </tr>
+        <tr>
         <td><button onclick="siffra('4')">4</button></td>
         <td><button onclick="siffra('5')">5</button></td>
         <td><button onclick="siffra('6')">6</button></td>
         <td><button class="orange" onclick="operatorKnapp('*')">*</button></td>
-      </tr>
-      <tr>
+        </tr>
+        <tr>
         <td><button onclick="siffra('1')">1</button></td>
         <td><button onclick="siffra('2')">2</button></td>
         <td><button onclick="siffra('3')">3</button></td>
         <td><button class="orange" onclick="operatorKnapp('-')">-</button></td>
-      </tr>
-      <tr>
+        </tr>
+        <tr>
         <td><button onclick="siffra('0')">0</button></td>
         <td><button onclick="komma()">.</button></td>
         <td><button class="green" onclick="lika()">=</button></td>
         <td><button class="orange" onclick="operatorKnapp('+')">+</button></td>
-      </tr>
+        </tr>
     </table>
 
-  </div>
+    </div>
 
-  <script src="script.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>
