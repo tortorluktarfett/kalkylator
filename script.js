@@ -1,92 +1,110 @@
-// Hämtar displayen
+
 var display = document.getElementById("display");
 
-// Variabler
 var tal1 = 0;
 var operator = "";
+var tal2 = "";
 var nyttTal = false;
 
-// Siffror
 function siffra(s) {
-  if (display.value == "0" || nyttTal == true) {
+    if (operator != "") {
+    tal2 = tal2 + s;
+    display.value = display.value + s;
+    } else if (display.value == "0" || nyttTal == true) {
     display.value = s;
     nyttTal = false;
-  } else {
+    } else {
     display.value = display.value + s;
-  }
+    }
 }
 
-// Decimalkomma
 function komma() {
-  if (nyttTal == true) {
+    if (operator != "") {
+    if (tal2 == "") {
+        tal2 = "0.";
+        display.value = display.value + "0.";
+    } else if (tal2.includes(".") == false) {
+        tal2 = tal2 + ".";
+        display.value = display.value + ".";
+    }
+    } else if (nyttTal == true) {
     display.value = "0.";
     nyttTal = false;
-  } else if (display.value.includes(".") == false) {
+    } else if (display.value.includes(".") == false) {
     display.value = display.value + ".";
-  }
+    }
 }
 
-//  + - * / ^
 function operatorKnapp(o) {
-  tal1 = Number(display.value);
-  operator = o;
-  nyttTal = true;
+    if (operator != "" || display.value == "Fel") {
+    return;
+    }
+    tal1 = Number(display.value);
+    operator = o;
+    tal2 = "";
+    display.value = display.value + o;
 }
 
-//  =
-function lika() {
-  var tal2 = Number(display.value);
-  var svar = 0;
 
-  if (operator == "+") {
+function lika() {
+    if (operator == "" || tal2 == "") {
+    return;
+    }
+    var svar = 0;
+    if (operator == "+") {
     svar = tal1 + tal2;
-  }
-  if (operator == "-") {
+    }
+    if (operator == "-") {
     svar = tal1 - tal2;
-  }
-  if (operator == "*") {
+    }
+    if (operator == "*") {
     svar = tal1 * tal2;
-  }
-  if (operator == "/") {
+    }
+    if (operator == "/") {
     if (tal2 == 0) {
-      display.value = "Fel";
-      nyttTal = true;
-      return;
+        display.value = "Fel";
+        operator = "";
+        tal2 = "";
+        nyttTal = true;
+        return;
     }
     svar = tal1 / tal2;
-  }
-  if (operator == "^") {
+    }
+    if (operator == "^") {
     svar = Math.pow(tal1, tal2);
-  }
-
-  display.value = svar;
-  operator = "";
-  nyttTal = true;
+    }
+    display.value = svar;
+    operator = "";
+    tal2 = "";
+    nyttTal = true;
 }
 
-// Roten ur
 function rot() {
-  var tal = Number(display.value);
-  if (tal < 0) {
+    if (operator != "" || display.value == "Fel") {
+    return;
+    }
+    var tal = Number(display.value);
+    if (tal < 0) {
     display.value = "Fel";
-  } else {
+    } else {
     display.value = Math.sqrt(tal);
-  }
-  nyttTal = true;
+    }
+    nyttTal = true;
 }
 
-// Procent
 function procent() {
-  display.value = Number(display.value) / 100;
-  nyttTal = true;
+    if (operator != "" || display.value == "Fel") {
+    return;
+    }
+    display.value = Number(display.value) / 100;
+    nyttTal = true;
 }
 
-// Rensa
+
 function rensa() {
-  display.value = "0";
-  tal1 = 0;
-  operator = "";
-  nyttTal = false;
+    display.value = "0";
+    tal1 = 0;
+    operator = "";
+    tal2 = "";
+    nyttTal = false;
 }
-
-window.onload = init;

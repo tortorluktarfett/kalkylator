@@ -1,2 +1,7 @@
 # kalkylator
 gör kalkylator
+
+Jag har gjort en miniräknare som kan räkna ut 2 variabler i taget. Den kan räkna procent, roten ut, upphöjning, pluss, minus, divition och multiplication. Det tog för mycket hjärnkapacitet att lista ut hur man får den att räkna ut fler variablar så jag nöjde mig med två, hoppas det är okej. 
+Det svåraste var java script, jag har krånglat och kollat på flera olika källor på nätet men tillslut lyckades jag på ett ungefär. Den är inte perfect eller optimal men den funkar. jag hatar javascript. Jag försökte göra allt på lättaste sättet så jag förstår vag jag gör men det är svårt att hitta exempel på nätet där jag förstår vad som händer. Men på ett eller annat sätt hittade jag enkla exempel och puzzlade ihop en script.
+css var bara trial and error. det är enligt mig lite lättare eftersom jag har lekt runt med det mer och det är lättare att se vad man gör eftersom det är mer visuelt. jag krånglade mycket med hur jag skulle göra storleken på alla delar så det såg snyggt ut. Jag tyckte jag lyckades tillslut men jag tror jag tappade ett eller två hårstrån men min hjärna fick en extra rynka så det årdnade sig.
+html var också att kolla på nätet och hitta referencer. Jag vet inte hur strukturen av en miniräknares html är men jag tyckte att jag gjorde helt okej. Men om någon kollar på min html så kanske den inte är lika okej, jag vet inte. 
